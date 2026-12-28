@@ -56,11 +56,11 @@ const COLORS = [
 // What each category is really about, and what the swatch on screen can and cannot show.
 const CATEGORY_NOTES = {
   Stygian:
-    "A stygian colour looks as dark as black and still saturated. It is seen as an afterimage: stare at a bright colour, then at black. The swatch is an ordinary gradient that only suggests it.",
+    "A stygian colour looks as dark as black and still saturated. It is seen as an afterimage: stare at a bright colour, then at black. The swatch is an ordinary gradient; the Afterimage tab produces the real effect.",
   "Self-Luminous":
-    "A self-luminous colour seems to glow, brighter than the white around it. It is seen as an afterimage against white. The swatch is an ordinary gradient that only suggests it.",
+    "A self-luminous colour seems to glow, brighter than the white around it. It is seen as an afterimage against white. The swatch is an ordinary gradient; the Afterimage tab produces the real effect.",
   Hyperbolic:
-    "A hyperbolic colour is more saturated than any light can be. It is seen as an afterimage against the same hue. The spinning swatches are ordinary gradients that only suggest it.",
+    "A hyperbolic colour is more saturated than any light can be. It is seen as an afterimage against the same hue. The spinning swatches are ordinary gradients; the Afterimage tab produces the real effect.",
   Opponent:
     "Reddish green and bluish yellow are pairs the eye's opponent channels should not allow. Fine stripes of the pair blend on a screen into a dull mix. The reported sightings used images held still on the retina (Crane and Piantanida, Science, 1983).",
   Mathematical: "No such class of colour exists. These are gradients with invented names.",
@@ -171,6 +171,7 @@ const PAGES = {
   opponent: () => renderGrid("gridOpponent", COLORS.filter((c) => c.cat === "Opponent")),
   hyperbolic: () => renderGrid("gridHyperbolic", COLORS.filter((c) => c.cat === "Hyperbolic")),
   complete: () => renderGrid("gridComplete", COLORS),
+  afterimage: () => {},
   favorites: () => renderGrid("gridFavorites", COLORS.filter(isFav)),
 };
 
@@ -215,6 +216,43 @@ document.getElementById("closeFullscreen").addEventListener("click", closeFullsc
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeFullscreen();
 });
+
+// Staring at a colour tires the cones that see it. Looking away then shows its
+// complement, from cones a screen cannot drive on their own. On black that
+// complement looks darker than black, on white it glows, and on the complement's
+// own hue it looks more saturated than the screen can show.
+const ADAPTING_COLOUR = { red: "#00ffff", green: "#ff00ff", blue: "#ffff00", yellow: "#0000ff" };
+const TARGET_COLOUR = { red: "#ff0000", green: "#00ff00", blue: "#0000ff", yellow: "#ffff00" };
+const STARE_SECONDS = 30;
+let stareTimer = null;
+
+function startAfterimage(event) {
+  event.preventDefault();
+  clearInterval(stareTimer);
+  const hue = document.getElementById("afterimageHue").value;
+  const effect = document.getElementById("afterimageField").value;
+  const field = { stygian: "#000000", luminous: "#ffffff", hyperbolic: TARGET_COLOUR[hue] }[effect];
+  const stage = document.getElementById("afterimageStage");
+  const disc = document.getElementById("afterimageDisc");
+  const status = document.getElementById("afterimageStatus");
+  stage.style.background = field;
+  disc.style.background = ADAPTING_COLOUR[hue];
+  disc.hidden = false;
+  let remaining = STARE_SECONDS;
+  status.textContent = `Stare at the dot: ${remaining} s`;
+  stareTimer = setInterval(() => {
+    remaining -= 1;
+    if (remaining > 0) {
+      status.textContent = `Stare at the dot: ${remaining} s`;
+      return;
+    }
+    clearInterval(stareTimer);
+    disc.hidden = true;
+    status.textContent = "Keep looking at the dot. The disc's afterimage fades in a few seconds.";
+  }, 1000);
+}
+
+document.getElementById("afterimageForm").addEventListener("submit", startAfterimage);
 
 renderGrid("gridGenerator", shuffled(COLORS).slice(0, 8));
 updateFavCount();

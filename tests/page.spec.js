@@ -45,3 +45,22 @@ test("a swatch opens from the keyboard and focus returns after closing", async (
   await page.keyboard.press("Enter");
   await expect(opener).toBeFocused();
 });
+
+test("the afterimage test removes the disc after the stare time", async ({ page }) => {
+  await page.clock.install();
+  await page.goto(PAGE);
+  await page.getByRole("button", { name: "Afterimage" }).click();
+  await page.getByLabel("Colour to see").selectOption("red");
+  await page.getByLabel("Effect").selectOption("stygian");
+  await page.getByRole("button", { name: "Start" }).click();
+
+  const disc = page.locator("#afterimageDisc");
+  await expect(disc).toBeVisible();
+  await expect(disc).toHaveCSS("background-color", "rgb(0, 255, 255)");
+  await expect(page.locator("#afterimageStage")).toHaveCSS("background-color", "rgb(0, 0, 0)");
+
+  await page.clock.runFor(29_000);
+  await expect(disc).toBeVisible();
+  await page.clock.runFor(1_000);
+  await expect(disc).toBeHidden();
+});

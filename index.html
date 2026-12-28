@@ -9,12 +9,13 @@
 <body>
   <div class="container">
     <h1>P.T's impossible colors</h1>
-    <p class="subtitle">Gradients named after colours the eye can be tricked into seeing.</p>
+    <p class="subtitle">Gradients named after colours the eye can be tricked into seeing. The Afterimage tab shows some of them for real.</p>
     <nav class="controls">
       <button class="btn active" data-page="generator">Random Mix</button>
       <button class="btn" data-page="opponent">Opponent Colors</button>
       <button class="btn" data-page="hyperbolic">Spinning Colors</button>
       <button class="btn" data-page="complete">All Colors</button>
+      <button class="btn" data-page="afterimage">Afterimage</button>
       <button class="btn" data-page="favorites">Favorites <span id="favCount"></span></button>
       <button class="btn" id="surpriseMe">Surprise Me!</button>
     </nav>
@@ -41,6 +42,33 @@
       <section id="complete" class="page">
         <p class="subtitle">Every swatch. Open one to see it full screen.</p>
         <div class="grid" id="gridComplete"></div>
+      </section>
+
+      <section id="afterimage" class="page">
+        <p class="subtitle">Stare at the dot until the countdown ends. Keep looking at it when the disc disappears.</p>
+        <form class="controls afterimage-form" id="afterimageForm">
+          <label>Colour to see
+            <select id="afterimageHue">
+              <option value="red">Red</option>
+              <option value="green">Green</option>
+              <option value="blue">Blue</option>
+              <option value="yellow">Yellow</option>
+            </select>
+          </label>
+          <label>Effect
+            <select id="afterimageField">
+              <option value="stygian">Stygian (on black)</option>
+              <option value="luminous">Self-luminous (on white)</option>
+              <option value="hyperbolic">Hyperbolic (on the same colour)</option>
+            </select>
+          </label>
+          <button class="btn" type="submit" id="afterimageStart">Start</button>
+        </form>
+        <div class="afterimage-stage" id="afterimageStage">
+          <div class="afterimage-disc" id="afterimageDisc"></div>
+          <div class="afterimage-dot"></div>
+        </div>
+        <p class="subtitle" id="afterimageStatus" aria-live="polite"></p>
       </section>
 
       <section id="favorites" class="page">

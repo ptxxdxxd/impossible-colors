@@ -250,3 +250,35 @@ nav.controls {
 .card-open > span { display: block; }
 .card:focus-within { border-color: var(--seafoam); }
 button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+.afterimage-form { display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.afterimage-form label { display: flex; gap: 8px; align-items: center; color: var(--seafoam); }
+.afterimage-form select { font: inherit; padding: 8px; border-radius: 8px; }
+.afterimage-stage {
+  position: relative;
+  width: min(90vw, 640px);
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  background: #000;
+  border: 2px solid var(--card-border);
+  border-radius: 18px;
+}
+.afterimage-disc {
+  position: absolute;
+  top: 25%;
+  left: 31.25%;
+  width: 37.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.afterimage-disc[hidden] { display: none; }
+.afterimage-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: #808080;
+}
