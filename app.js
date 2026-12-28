@@ -1,58 +1,73 @@
 const COLORS = [
-  {cls:'stygian-blue', name:'Stygian Blue', desc:'Blue darker than black yet impossibly saturated', cat:'Stygian'},
-  {cls:'stygian-violet', name:'Stygian Violet', desc:'Violet below black while remaining vivid', cat:'Stygian'},
-  {cls:'stygian-green', name:'Stygian Green', desc:'Green afterimage on black background', cat:'Stygian'},
-  {cls:'stygian-red', name:'Stygian Red', desc:'Red darker than black with saturation', cat:'Stygian'},
-  {cls:'stygian-orange', name:'Stygian Orange', desc:'Orange darker than black impossibly', cat:'Stygian'},
-  {cls:'stygian-yellow', name:'Stygian Yellow', desc:'Yellow black yet brilliantly saturated', cat:'Stygian'},
-  {cls:'stygian-cyan', name:'Stygian Cyan', desc:'Cyan darker than black while vivid', cat:'Stygian'},
-  {cls:'stygian-magenta', name:'Stygian Magenta', desc:'Magenta with darkness and impossible brightness', cat:'Stygian'},
-  {cls:'stygian-teal', name:'Stygian Teal', desc:'Teal afterimage on black: a cold, impossible hue', cat:'Stygian'},
-  {cls:'impossible-indigo', name:'Impossible Indigo', desc:'Indigo so deep, it pierces black itself', cat:'Stygian'},
-  {cls:'blacklight-blue', name:'Blacklight Blue', desc:'Electric cyan with blacklight intensity', cat:'Stygian'},
+  {cls:'stygian-blue', name:'Stygian Blue', cat:'Stygian'},
+  {cls:'stygian-violet', name:'Stygian Violet', cat:'Stygian'},
+  {cls:'stygian-green', name:'Stygian Green', cat:'Stygian'},
+  {cls:'stygian-red', name:'Stygian Red', cat:'Stygian'},
+  {cls:'stygian-orange', name:'Stygian Orange', cat:'Stygian'},
+  {cls:'stygian-yellow', name:'Stygian Yellow', cat:'Stygian'},
+  {cls:'stygian-cyan', name:'Stygian Cyan', cat:'Stygian'},
+  {cls:'stygian-magenta', name:'Stygian Magenta', cat:'Stygian'},
+  {cls:'stygian-teal', name:'Stygian Teal', cat:'Stygian'},
+  {cls:'impossible-indigo', name:'Impossible Indigo', cat:'Stygian'},
+  {cls:'blacklight-blue', name:'Blacklight Blue', cat:'Stygian'},
 
-  {cls:'self-luminous-red', name:'Self-Luminous Red', desc:'Red appearing to glow against white backgrounds', cat:'Self-Luminous'},
-  {cls:'self-luminous-blue', name:'Self-Luminous Blue', desc:'Blue emissive after prolonged adaptation', cat:'Self-Luminous'},
-  {cls:'self-luminous-green', name:'Self-Luminous Green', desc:'Green with apparent inner light source', cat:'Self-Luminous'},
-  {cls:'self-luminous-yellow', name:'Self-Luminous Yellow', desc:'Yellow glowing brighter than white', cat:'Self-Luminous'},
-  {cls:'self-luminous-orange', name:'Self-Luminous Orange', desc:'Orange glowing as if self-lit with pastel halo', cat:'Self-Luminous'},
-  {cls:'impossible-mint', name:'Impossible Mint', desc:'Self-luminous mint, glowing with impossible vibrance', cat:'Self-Luminous'},
-  {cls:'superluminal-red', name:'Superluminal Red', desc:'Red so bright it seems faster than light', cat:'Self-Luminous'},
+  {cls:'self-luminous-red', name:'Self-Luminous Red', cat:'Self-Luminous'},
+  {cls:'self-luminous-blue', name:'Self-Luminous Blue', cat:'Self-Luminous'},
+  {cls:'self-luminous-green', name:'Self-Luminous Green', cat:'Self-Luminous'},
+  {cls:'self-luminous-yellow', name:'Self-Luminous Yellow', cat:'Self-Luminous'},
+  {cls:'self-luminous-orange', name:'Self-Luminous Orange', cat:'Self-Luminous'},
+  {cls:'impossible-mint', name:'Impossible Mint', cat:'Self-Luminous'},
+  {cls:'superluminal-red', name:'Superluminal Red', cat:'Self-Luminous'},
 
-  {cls:'hyperbolic-orange', name:'Hyperbolic Orange', desc:'More orange than physically possible with spinning gradients', cat:'Hyperbolic'},
-  {cls:'hyperbolic-green', name:'Hyperbolic Green', desc:'Greener than green via impossible contrast enhancement', cat:'Hyperbolic'},
-  {cls:'hyperbolic-cyan', name:'Hyperbolic Cyan', desc:'Cyan intensified beyond physical saturation limits', cat:'Hyperbolic'},
-  {cls:'hyperbolic-magenta', name:'Hyperbolic Magenta', desc:'Magenta with impossible purity and saturation', cat:'Hyperbolic'},
-  {cls:'hyperbolic-red', name:'Hyperbolic Red', desc:'Red beyond physical saturation limits with spinning motion', cat:'Hyperbolic'},
-  {cls:'hyperbolic-blue', name:'Hyperbolic Blue', desc:'Blue exceeding normal color gamut boundaries', cat:'Hyperbolic'},
-  {cls:'hyperbolic-pink', name:'Hyperbolic Pink', desc:'Pink with pastel vibrance, spinning in the mind\'s eye', cat:'Hyperbolic'},
-  {cls:'infra-magenta', name:'Infra-magenta', desc:'Magenta intensified to near-infrared', cat:'Hyperbolic'},
-  {cls:'quantum-teal', name:'Quantum Teal', desc:'Teal that flickers between possible and impossible', cat:'Hyperbolic'},
-  {cls:'anti-orange', name:'Anti-orange', desc:'Orange that spins into nonexistence', cat:'Hyperbolic'},
+  {cls:'hyperbolic-orange', name:'Hyperbolic Orange', cat:'Hyperbolic'},
+  {cls:'hyperbolic-green', name:'Hyperbolic Green', cat:'Hyperbolic'},
+  {cls:'hyperbolic-cyan', name:'Hyperbolic Cyan', cat:'Hyperbolic'},
+  {cls:'hyperbolic-magenta', name:'Hyperbolic Magenta', cat:'Hyperbolic'},
+  {cls:'hyperbolic-red', name:'Hyperbolic Red', cat:'Hyperbolic'},
+  {cls:'hyperbolic-blue', name:'Hyperbolic Blue', cat:'Hyperbolic'},
+  {cls:'hyperbolic-pink', name:'Hyperbolic Pink', cat:'Hyperbolic'},
+  {cls:'infra-magenta', name:'Infra-magenta', cat:'Hyperbolic'},
+  {cls:'quantum-teal', name:'Quantum Teal', cat:'Hyperbolic'},
+  {cls:'anti-orange', name:'Anti-orange', cat:'Hyperbolic'},
 
-  {cls:'reddish-green', name:'Reddish Green', desc:'Red-green opponent stripes creating impossible color conflict', cat:'Opponent'},
-  {cls:'bluish-yellow', name:'Bluish Yellow', desc:'Blue-yellow alternating pattern with spinning motion', cat:'Opponent'},
-  {cls:'yellowish-purple', name:'Yellowish Purple', desc:'Fine yellow-purple stripes creating rapid visual conflict', cat:'Opponent'},
-  {cls:'greenish-red', name:'Greenish Red', desc:'Green-red alternating bands with opponent tension', cat:'Opponent'},
-  {cls:'orangish-blue', name:'Orangish Blue', desc:'Orange-blue diagonal stripes creating warm-cool conflict', cat:'Opponent'},
-  {cls:'violetish-yellow', name:'Violetish Yellow', desc:'Violet-yellow alternating pattern with high contrast', cat:'Opponent'},
-  {cls:'cyanish-orange', name:'Cyanish Orange', desc:'Cyan-orange alternating stripes with cool-warm opposition', cat:'Opponent'},
-  {cls:'pinkish-green', name:'Pinkish Green', desc:'Pink-green diagonal pattern creating color opponent tension', cat:'Opponent'},
+  {cls:'reddish-green', name:'Reddish Green', cat:'Opponent'},
+  {cls:'bluish-yellow', name:'Bluish Yellow', cat:'Opponent'},
+  {cls:'yellowish-purple', name:'Yellowish Purple', cat:'Opponent'},
+  {cls:'greenish-red', name:'Greenish Red', cat:'Opponent'},
+  {cls:'orangish-blue', name:'Orangish Blue', cat:'Opponent'},
+  {cls:'violetish-yellow', name:'Violetish Yellow', cat:'Opponent'},
+  {cls:'cyanish-orange', name:'Cyanish Orange', cat:'Opponent'},
+  {cls:'pinkish-green', name:'Pinkish Green', cat:'Opponent'},
 
-  {cls:'hyper-green', name:'Hyper Green', desc:'Mathematical color existing outside physical spectrum', cat:'Mathematical'},
-  {cls:'negative-red', name:'Negative Red', desc:'Inverse color space representation with spin', cat:'Mathematical'},
-  {cls:'imaginary-cyan', name:'Imaginary Cyan', desc:'Color existing only in mathematical descriptions', cat:'Mathematical'},
-  {cls:'quantum-orange', name:'Quantum Orange', desc:'Orange in quantum superposition states', cat:'Mathematical'},
-  {cls:'negative-yellow', name:'Negative Yellow', desc:'Negative of yellow, flickering between presence and absence', cat:'Mathematical'},
+  {cls:'hyper-green', name:'Hyper Green', cat:'Mathematical'},
+  {cls:'negative-red', name:'Negative Red', cat:'Mathematical'},
+  {cls:'imaginary-cyan', name:'Imaginary Cyan', cat:'Mathematical'},
+  {cls:'quantum-orange', name:'Quantum Orange', cat:'Mathematical'},
+  {cls:'negative-yellow', name:'Negative Yellow', cat:'Mathematical'},
 
-  {cls:'chromatic-gray', name:'Chromatic Gray', desc:'Neutral gray with chroma cycling and rotation', cat:'Composite'},
-  {cls:'vantablack-white', name:'Vantablack-White', desc:'Simultaneous absolute black and white conic pattern', cat:'Composite'},
-  {cls:'prismatic-null', name:'Prismatic Null', desc:'All hues and no hue paradox with reverse spin', cat:'Composite'},
-  {cls:'quantum-violet', name:'Quantum Violet', desc:'Pulsing violet field with quantum flux illusion', cat:'Composite'},
+  {cls:'chromatic-gray', name:'Chromatic Gray', cat:'Composite'},
+  {cls:'vantablack-white', name:'Vantablack-White', cat:'Composite'},
+  {cls:'prismatic-null', name:'Prismatic Null', cat:'Composite'},
+  {cls:'quantum-violet', name:'Quantum Violet', cat:'Composite'},
 
-  {cls:'pastel-pistachio', name:'Pastel Pistachio', desc:'Soft pistachio green, mathematically vivid yet calming', cat:'Pastel'},
-  {cls:'seafoam-vortex', name:'Seafoam Vortex', desc:'Seafoam in spinning vortex, both soothing and impossible', cat:'Pastel'}
+  {cls:'pastel-pistachio', name:'Pastel Pistachio', cat:'Pastel'},
+  {cls:'seafoam-vortex', name:'Seafoam Vortex', cat:'Pastel'}
 ];
+// What each category is really about, and what the swatch on screen can and cannot show.
+const CATEGORY_NOTES = {
+  Stygian:
+    "A stygian colour looks as dark as black and still saturated. It is seen as an afterimage: stare at a bright colour, then at black. The swatch is an ordinary gradient that only suggests it.",
+  "Self-Luminous":
+    "A self-luminous colour seems to glow, brighter than the white around it. It is seen as an afterimage against white. The swatch is an ordinary gradient that only suggests it.",
+  Hyperbolic:
+    "A hyperbolic colour is more saturated than any light can be. It is seen as an afterimage against the same hue. The spinning swatches are ordinary gradients that only suggest it.",
+  Opponent:
+    "Reddish green and bluish yellow are pairs the eye's opponent channels should not allow. Fine stripes of the pair blend on a screen into a dull mix. The reported sightings used images held still on the retina (Crane and Piantanida, Science, 1983).",
+  Mathematical: "No such class of colour exists. These are gradients with invented names.",
+  Composite: "No such class of colour exists. These are gradients with invented names.",
+  Pastel: "Ordinary colours, here for the palette.",
+};
+
 const FAVORITES_KEY = "impossibleFavs";
 let favorites = readFavorites();
 
@@ -123,7 +138,7 @@ function makeCard(color) {
 
   const open = element("button", "card-open");
   open.append(element("span", `swatch ${color.cls}`), element("span", "name", color.name),
-    element("span", "desc", color.desc), element("span", "category", color.cat));
+    element("span", "category", color.cat));
   open.addEventListener("click", () => openFullscreen(color, open));
 
   card.append(fav, copy, open);
@@ -171,7 +186,7 @@ function openFullscreen(color, opener) {
   returnFocusTo = opener;
   document.getElementById("fullscreenColor").className = "fullscreen-color " + color.cls;
   document.getElementById("fullscreenTitle").textContent = color.name;
-  document.getElementById("fullscreenDesc").textContent = color.desc;
+  document.getElementById("fullscreenDesc").textContent = CATEGORY_NOTES[color.cat];
   document.getElementById("fullscreenCategory").textContent = `Category: ${color.cat}`;
   document.getElementById("fullscreenOverlay").classList.add("active");
   document.body.style.overflow = "hidden";
