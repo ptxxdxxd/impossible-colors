@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>P.T's impossible colors</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>P.T's impossible colors</h1>
+    <p class="subtitle">Vivid, forbidden, and mathematically impossible colors – now in pastel pink &amp; seafoam!</p>
+    <nav class="controls">
+      <button class="btn active" onclick="showPage('generator', event)">Random Mix</button>
+      <button class="btn" onclick="showPage('opponent', event)">Opponent Colors</button>
+      <button class="btn" onclick="showPage('hyperbolic', event)">Spinning Colors</button>
+      <button class="btn" onclick="showPage('complete', event)">All Colors</button>
+      <button class="btn" onclick="showPage('favorites', event)">Favorites <span id="favCount"></span></button>
+      <button class="btn" onclick="surpriseMe()">Surprise Me!</button>
+    </nav>
+
+    <main>
+      <section id="generator" class="page active">
+        <div class="controls">
+          <button class="btn" onclick="generateRandom()">Generate Mix</button>
+          <button class="btn" onclick="showOpponents()">Show All Opponents</button>
+        </div>
+        <div class="grid" id="gridGenerator"></div>
+      </section>
+
+      <section id="opponent" class="page">
+        <p class="subtitle">Forbidden colors using alternating opponent patterns</p>
+        <div class="grid" id="gridOpponent"></div>
+      </section>
+
+      <section id="hyperbolic" class="page">
+        <p class="subtitle">Supersaturated colors with spinning motion</p>
+        <div class="grid" id="gridHyperbolic"></div>
+      </section>
+
+      <section id="complete" class="page">
+        <p class="subtitle">Complete collection - Click any color for fullscreen</p>
+        <div class="grid" id="gridComplete"></div>
+      </section>
+
+      <section id="favorites" class="page">
+        <p class="subtitle">Your Favorite Impossible Colors</p>
+        <div class="grid" id="gridFavorites"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="fullscreen-overlay" id="fullscreenOverlay">
+    <div class="fullscreen-color" id="fullscreenColor"></div>
+    <div class="fullscreen-info" id="fullscreenInfo">
+      <h2 id="fullscreenTitle"></h2>
+      <p id="fullscreenDesc"></p>
+      <p id="fullscreenCategory"></p>
+      <p><em>Press ESC or click × to exit fullscreen</em></p>
+    </div>
+    <button class="close-btn" onclick="closeFullscreen()">×</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
