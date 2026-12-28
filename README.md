@@ -1,58 +1,60 @@
-# Impossible Colors – Optical Illusions in CSS/JS
+# Impossible Colors
 
+A single web page of colour swatches named after colours the eye can be tricked into seeing, with an afterimage test that produces some of them for real.
 
-Impossible Colors is a creative coding project demonstrating vivid, forbidden, and mathematically "impossible" colors using CSS animations and original color science techniques.
+![The All Colors page](docs/swatches.png)
 
-## Features
+## Try it
 
-- Stygian, hyperbolic, and self-luminous colors
-- Opponent-process colors (reddish green, bluish yellow, etc.)
-- Responsive grid and fullscreen viewing
-- Save your favorites locally
-- Animated CSS gradients for visual illusion
+Download or clone the repository and open `index.html` in a browser. There is no build step and nothing to install.
 
-## About the Science
+## What's in it
 
-Impossible colors are color perceptions that cannot exist in normal viewing, such as reddish green and bluish yellow. This project visualizes them using optical illusions and animation, inspired by color opponent theory and chimerical colors research.
+The swatches fall into seven categories. Opening one shows it full screen with a note on what the name refers to and how the swatch falls short of it.
 
-## How to Use
+- **Stygian, Self-Luminous, Hyperbolic.** These are chimerical colours: afterimages that look darker than black, brighter than white, or more saturated than any light. A gradient cannot show them. The Afterimage tab can.
+- **Opponent.** Reddish green, bluish yellow and similar pairs that opponent vision says cannot be seen together. Thin spinning stripes of the pair blend into a dull mix on a screen. The reported sightings used images held still on the retina ([Crane and Piantanida, 1983](https://doi.org/10.1126/science.221.4615.1078)).
+- **Mathematical, Composite, Pastel.** Gradients with invented names. No such class of colour exists.
 
-1. save impossiblecolorsv2.html 
-2. Open `impossiblecolorsv2.html` in your browser.
-3. Click around to discover impossible colors and illusions.
-4. Favorite, copy names, enjoy fullscreen mode!
+Favourites are kept in the browser's local storage.
 
-## Technologies
+## The afterimage test
 
-- HTML5 / CSS3 (animated gradients)
-- JavaScript (UI logic, localStorage)
+![The afterimage test while counting down](docs/afterimage.png)
 
+Pick a colour and an effect, press Start and stare at the grey dot for 30 seconds while a disc of the opposite colour sits around it. When the disc disappears, keep looking at the dot: for a few seconds the afterimage fills the disc's place. Against black it is the stygian version of the colour you picked, against white the self-luminous one, and against the colour itself the hyperbolic one.
+
+Staring at a colour tires the cones most sensitive to it. When the disc goes, those cones respond less than the others, which produces a signal no light on the screen could produce on its own.
+
+## Limitations
+
+- Only the afterimage test shows a chimerical colour. Every swatch is an ordinary CSS gradient.
+- How strong the afterimage is depends on the screen, the room light and the person. Some people see little.
+- The adapting colours are plain RGB complements (cyan for red, and so on), not colours matched to cone responses.
+- Copying a name needs clipboard permission. Opened as a local file, some browsers refuse it and the button says "Blocked".
+- The tests run in Chromium only. Firefox and Safari are untested.
+
+## Development
+
+```sh
+npm ci
+npm run lint
+npx playwright install chromium
+npm test
+```
 
 ## License
 
-MIT License
+MIT. See [LICENSE](LICENSE).
 
-Copyright (c) 2025 PTisAI
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-
-## Credits
-
-Created by PTxxDxxd and PTisAI
+<!-- signature:start -->
+```text
+   .-------.
+  /         \
+ |  ()   ()  |
+ |     ^     |
+  \  |||||  /
+   '-.___.-'
+    PTisDEV
+```
+<!-- signature:end -->
