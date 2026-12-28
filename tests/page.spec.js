@@ -64,3 +64,9 @@ test("the afterimage test removes the disc after the stare time", async ({ page 
   await page.clock.runFor(1_000);
   await expect(disc).toBeHidden();
 });
+
+test("swatches stop moving when the system asks for reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const swatch = page.locator("#gridGenerator .swatch").first();
+  await expect(swatch).toHaveCSS("animation-name", "none");
+});

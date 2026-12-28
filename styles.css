@@ -282,3 +282,13 @@ button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
   border-radius: 50%;
   background: #808080;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .card:hover { transform: none; }
+}
