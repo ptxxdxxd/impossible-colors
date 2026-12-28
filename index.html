@@ -11,19 +11,19 @@
     <h1>P.T's impossible colors</h1>
     <p class="subtitle">Vivid, forbidden, and mathematically impossible colors – now in pastel pink &amp; seafoam!</p>
     <nav class="controls">
-      <button class="btn active" onclick="showPage('generator', event)">Random Mix</button>
-      <button class="btn" onclick="showPage('opponent', event)">Opponent Colors</button>
-      <button class="btn" onclick="showPage('hyperbolic', event)">Spinning Colors</button>
-      <button class="btn" onclick="showPage('complete', event)">All Colors</button>
-      <button class="btn" onclick="showPage('favorites', event)">Favorites <span id="favCount"></span></button>
-      <button class="btn" onclick="surpriseMe()">Surprise Me!</button>
+      <button class="btn active" data-page="generator">Random Mix</button>
+      <button class="btn" data-page="opponent">Opponent Colors</button>
+      <button class="btn" data-page="hyperbolic">Spinning Colors</button>
+      <button class="btn" data-page="complete">All Colors</button>
+      <button class="btn" data-page="favorites">Favorites <span id="favCount"></span></button>
+      <button class="btn" id="surpriseMe">Surprise Me!</button>
     </nav>
 
     <main>
       <section id="generator" class="page active">
         <div class="controls">
-          <button class="btn" onclick="generateRandom()">Generate Mix</button>
-          <button class="btn" onclick="showOpponents()">Show All Opponents</button>
+          <button class="btn" id="generateMix">Generate Mix</button>
+          <button class="btn" id="showOpponents">Show All Opponents</button>
         </div>
         <div class="grid" id="gridGenerator"></div>
       </section>
@@ -50,7 +50,7 @@
     </main>
   </div>
 
-  <div class="fullscreen-overlay" id="fullscreenOverlay">
+  <div class="fullscreen-overlay" id="fullscreenOverlay" role="dialog" aria-modal="true" aria-labelledby="fullscreenTitle">
     <div class="fullscreen-color" id="fullscreenColor"></div>
     <div class="fullscreen-info" id="fullscreenInfo">
       <h2 id="fullscreenTitle"></h2>
@@ -58,9 +58,9 @@
       <p id="fullscreenCategory"></p>
       <p><em>Press ESC or click × to exit fullscreen</em></p>
     </div>
-    <button class="close-btn" onclick="closeFullscreen()">×</button>
+    <button class="close-btn" id="closeFullscreen" aria-label="Close">×</button>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

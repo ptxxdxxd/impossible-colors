@@ -35,3 +35,13 @@ test("Escape closes the full-screen view", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(overlay).not.toHaveClass(/active/);
 });
+
+test("a swatch opens from the keyboard and focus returns after closing", async ({ page }) => {
+  const opener = page.locator("#gridGenerator .card-open").first();
+  await opener.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#fullscreenOverlay")).toHaveClass(/active/);
+  await expect(page.locator("#closeFullscreen")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(opener).toBeFocused();
+});

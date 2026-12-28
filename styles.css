@@ -237,3 +237,16 @@ nav.controls {
 /* Pastel/Seafoam specials */
 .pastel-pistachio { background: radial-gradient(circle, #caffd0 0%, #a9ffe4 80%); animation: pulse 2.9s ease-in-out infinite;}
 .seafoam-vortex { background: conic-gradient(from 0deg, #a9ffe4, #89ffc7, #a9ffe4); animation: spin 3.4s linear infinite reverse;}
+
+.card-open {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.card-open > span { display: block; }
+.card:focus-within { border-color: var(--seafoam); }
+button:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }

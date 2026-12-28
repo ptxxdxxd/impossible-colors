@@ -1,4 +1,4 @@
-var COLORS = [
+const COLORS = [
   {cls:'stygian-blue', name:'Stygian Blue', desc:'Blue darker than black yet impossibly saturated', cat:'Stygian'},
   {cls:'stygian-violet', name:'Stygian Violet', desc:'Violet below black while remaining vivid', cat:'Stygian'},
   {cls:'stygian-green', name:'Stygian Green', desc:'Green afterimage on black background', cat:'Stygian'},
@@ -53,104 +53,153 @@ var COLORS = [
   {cls:'pastel-pistachio', name:'Pastel Pistachio', desc:'Soft pistachio green, mathematically vivid yet calming', cat:'Pastel'},
   {cls:'seafoam-vortex', name:'Seafoam Vortex', desc:'Seafoam in spinning vortex, both soothing and impossible', cat:'Pastel'}
 ];
-let favorites = JSON.parse(localStorage.getItem('impossibleFavs') || '[]');
+const FAVORITES_KEY = "impossibleFavs";
+let favorites = readFavorites();
+
+// localStorage is unavailable in some private modes; the page still works without it.
+function readFavorites() {
+  try {
+    return JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+  } catch (err) {
+    if (err instanceof DOMException || err instanceof SyntaxError) return [];
+    throw err;
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+  } catch (err) {
+    if (!(err instanceof DOMException)) throw err;
+  }
+}
+
 function isFav(color) {
-  return favorites.indexOf(color.name) !== -1;
+  return favorites.includes(color.name);
 }
+
 function toggleFav(color) {
-  const i = favorites.indexOf(color.name);
-  if (i === -1) { favorites.push(color.name); }
-  else { favorites.splice(i, 1); }
-  localStorage.setItem('impossibleFavs', JSON.stringify(favorites));
+  favorites = isFav(color) ? favorites.filter((name) => name !== color.name) : [...favorites, color.name];
+  saveFavorites();
   updateFavCount();
-  renderFavorites();
-  // Re-render visible grids to update stars
-  ['gridGenerator','gridOpponent','gridHyperbolic','gridComplete'].forEach(gid=>{
-    if(document.getElementById(gid)) renderGrid(gid, getColorsForGrid(gid));
-  });
+  renderVisibleGrids();
 }
+
 function updateFavCount() {
-  document.getElementById('favCount').textContent = favorites.length ? '('+favorites.length+')':'';
+  document.getElementById("favCount").textContent = favorites.length ? `(${favorites.length})` : "";
 }
-function renderFavorites() {
-  const favColors = COLORS.filter(c=>favorites.includes(c.name));
-  renderGrid('gridFavorites', favColors);
+
+const gridContents = {};
+
+function renderGrid(gridId, colors) {
+  gridContents[gridId] = colors;
+  document.getElementById(gridId).replaceChildren(...colors.map(makeCard));
 }
-function copyName(name) {
-  navigator.clipboard.writeText(name);
+
+function renderVisibleGrids() {
+  for (const [gridId, colors] of Object.entries(gridContents)) {
+    renderGrid(gridId, gridId === "gridFavorites" ? COLORS.filter(isFav) : colors);
+  }
 }
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
 function makeCard(color) {
-  return `
-    <div class="card" onclick="openFullscreen('${color.cls}', '${color.name.replace(/'/g, "\\'")}', '${color.desc.replace(/'/g, "\\'")}', '${color.cat}')" tabindex="0">
-      <button class="fav-btn${isFav(color)?' faved':''}" title="Favorite" onclick="event.stopPropagation();toggleFav(COLORS[${COLORS.findIndex(c=>c.name===color.name)}]);">
-        ${isFav(color) ? '★' : '☆'}
-      </button>
-      <button class="copy-btn" title="Copy color name" onclick="event.stopPropagation();copyName('${color.name.replace(/'/g, "\\'")}')">Copy</button>
-      <div class="swatch ${color.cls}"></div>
-      <div class="name">${color.name}</div>
-      <div class="desc">${color.desc}</div>
-      <div class="category">${color.cat}</div>
-    </div>
-  `;
+  const card = element("article", "card");
+
+  const fav = element("button", "fav-btn" + (isFav(color) ? " faved" : ""), isFav(color) ? "★" : "☆");
+  fav.setAttribute("aria-label", `Favourite ${color.name}`);
+  fav.setAttribute("aria-pressed", String(isFav(color)));
+  fav.addEventListener("click", () => toggleFav(color));
+
+  const copy = element("button", "copy-btn", "Copy");
+  copy.setAttribute("aria-label", `Copy the name ${color.name}`);
+  copy.addEventListener("click", () => copyName(color.name, copy));
+
+  const open = element("button", "card-open");
+  open.append(element("span", `swatch ${color.cls}`), element("span", "name", color.name),
+    element("span", "desc", color.desc), element("span", "category", color.cat));
+  open.addEventListener("click", () => openFullscreen(color, open));
+
+  card.append(fav, copy, open);
+  return card;
 }
-function renderGrid(gridId, colorArr) {
-  document.getElementById(gridId).innerHTML = colorArr.map(makeCard).join('');
+
+function copyName(name, button) {
+  navigator.clipboard.writeText(name).then(
+    () => flash(button, "Copied"),
+    () => flash(button, "Blocked"),
+  );
 }
-function getColorsForGrid(gridId) {
-  if (gridId==='gridOpponent') return COLORS.filter(c=>c.cat==='Opponent');
-  if (gridId==='gridHyperbolic') return COLORS.filter(c=>c.cat==='Hyperbolic');
-  if (gridId==='gridComplete') return COLORS;
-  if (gridId==='gridGenerator') return COLORS.slice(0,8); // fallback
-  return [];
+
+function flash(button, text) {
+  button.textContent = text;
+  setTimeout(() => (button.textContent = "Copy"), 1200);
 }
-function generateRandom() {
-  var shuffled = COLORS.slice().sort(()=>Math.random()-0.5);
-  renderGrid('gridGenerator', shuffled.slice(0,8));
+
+function shuffled(colors) {
+  const copy = colors.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
-function showOpponents() {
-  renderGrid('gridGenerator', COLORS.filter(c=>c.cat==='Opponent'));
+
+const PAGES = {
+  generator: () => {},
+  opponent: () => renderGrid("gridOpponent", COLORS.filter((c) => c.cat === "Opponent")),
+  hyperbolic: () => renderGrid("gridHyperbolic", COLORS.filter((c) => c.cat === "Hyperbolic")),
+  complete: () => renderGrid("gridComplete", COLORS),
+  favorites: () => renderGrid("gridFavorites", COLORS.filter(isFav)),
+};
+
+function showPage(id, button) {
+  document.querySelectorAll(".page").forEach((p) => p.classList.toggle("active", p.id === id));
+  document.querySelectorAll("nav .btn").forEach((b) => b.classList.toggle("active", b === button));
+  PAGES[id]();
 }
-function loadCategory(category, gridId) {
-  renderGrid(gridId, COLORS.filter(c=>c.cat===category));
+
+let returnFocusTo = null;
+
+function openFullscreen(color, opener) {
+  returnFocusTo = opener;
+  document.getElementById("fullscreenColor").className = "fullscreen-color " + color.cls;
+  document.getElementById("fullscreenTitle").textContent = color.name;
+  document.getElementById("fullscreenDesc").textContent = color.desc;
+  document.getElementById("fullscreenCategory").textContent = `Category: ${color.cat}`;
+  document.getElementById("fullscreenOverlay").classList.add("active");
+  document.body.style.overflow = "hidden";
+  document.getElementById("closeFullscreen").focus();
 }
-function loadAllColors() {
-  renderGrid('gridComplete', COLORS);
-}
-function showPage(id, evt) {
-  var pages = document.querySelectorAll('.page');
-  pages.forEach(function(p) { p.classList.remove('active'); });
-  document.getElementById(id).classList.add('active');
-  var buttons = document.querySelectorAll('nav .btn');
-  buttons.forEach(function(b) { b.classList.remove('active'); });
-  if(evt) evt.target.classList.add('active');
-  if(id==='opponent') loadCategory('Opponent', 'gridOpponent');
-  else if(id==='hyperbolic') loadCategory('Hyperbolic', 'gridHyperbolic');
-  else if(id==='complete') loadAllColors();
-  else if(id==='favorites') renderFavorites();
-}
-function openFullscreen(cls, name, desc, cat) {
-  var overlay = document.getElementById('fullscreenOverlay');
-  var color = document.getElementById('fullscreenColor');
-  var title = document.getElementById('fullscreenTitle');
-  var descEl = document.getElementById('fullscreenDesc');
-  var catEl = document.getElementById('fullscreenCategory');
-  color.className = 'fullscreen-color ' + cls;
-  title.textContent = name;
-  descEl.textContent = desc;
-  catEl.textContent = 'Category: ' + cat + ' Color';
-  overlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
+
 function closeFullscreen() {
-  document.getElementById('fullscreenOverlay').classList.remove('active');
-  document.body.style.overflow = '';
+  document.getElementById("fullscreenOverlay").classList.remove("active");
+  document.body.style.overflow = "";
+  if (returnFocusTo) returnFocusTo.focus();
 }
-document.addEventListener('keydown', function(e) {
-  if (e.keyCode === 27) closeFullscreen();
+
+document.querySelectorAll("nav .btn[data-page]").forEach((button) =>
+  button.addEventListener("click", () => showPage(button.dataset.page, button)),
+);
+document.getElementById("surpriseMe").addEventListener("click", () =>
+  openFullscreen(COLORS[Math.floor(Math.random() * COLORS.length)], null),
+);
+document.getElementById("generateMix").addEventListener("click", () =>
+  renderGrid("gridGenerator", shuffled(COLORS).slice(0, 8)),
+);
+document.getElementById("showOpponents").addEventListener("click", () =>
+  renderGrid("gridGenerator", COLORS.filter((c) => c.cat === "Opponent")),
+);
+document.getElementById("closeFullscreen").addEventListener("click", closeFullscreen);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeFullscreen();
 });
-function surpriseMe() {
-  const c = COLORS[Math.floor(Math.random()*COLORS.length)];
-  openFullscreen(c.cls, c.name, c.desc, c.cat);
-}
-generateRandom();
+
+renderGrid("gridGenerator", shuffled(COLORS).slice(0, 8));
 updateFavCount();
